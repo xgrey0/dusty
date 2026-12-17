@@ -118,6 +118,11 @@ interface StudyContextValue {
   updateCustomWidget: (id: string, patch: Partial<CustomDashboardWidget>) => void;
   removeCustomWidget: (id: string) => void;
   moveDashboardItem: (id: string, direction: 'up' | 'down') => void;
+  reorderDashboardItems: (sourceId: string, targetId: string) => void;
+  updateDashboardItemLayout: (
+    id: string,
+    patch: Partial<Pick<DashboardLayoutItem, 'size' | 'height' | 'visible'>>
+  ) => void;
   toggleDashboardItemVisibility: (id: string) => void;
   resetDashboardLayout: () => void;
 
@@ -702,7 +707,13 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             customWidgets: [...currentWidgets, created],
             dashboardLayout: [
               ...currentLayout,
-              { id: created.id, kind: 'custom', visible: true },
+              {
+                id: created.id,
+                kind: 'custom',
+                visible: true,
+                size: created.span === 'full' ? 'full' : 'medium',
+                height: 'standard',
+              },
             ],
           },
         };
@@ -767,6 +778,49 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [commitData]
   );
 
+  const reorderDashboardItems = useCallback(
+    (sourceId: string, targetId: string) => {
+      if (sourceId === targetId) return;
+      commitData((prev) => {
+        const layout = [...(prev.settings.dashboardLayout || DEFAULT_DASHBOARD_LAYOUT)];
+        const fromIdx = layout.findIndex((item) => item.id === sourceId);
+        const toIdx = layout.findIndex((item) => item.id === targetId);
+        if (fromIdx === -1 || toIdx === -1) return prev;
+        const [moved] = layout.splice(fromIdx, 1);
+        layout.splice(toIdx, 0, moved);
+        return {
+          ...prev,
+          settings: {
+            ...prev.settings,
+            dashboardLayout: layout,
+          },
+        };
+      });
+    },
+    [commitData]
+  );
+
+  const updateDashboardItemLayout = useCallback(
+    (
+      id: string,
+      patch: Partial<Pick<DashboardLayoutItem, 'size' | 'height' | 'visible'>>
+    ) => {
+      commitData((prev) => {
+        const layout = (prev.settings.dashboardLayout || DEFAULT_DASHBOARD_LAYOUT).map(
+          (item) => (item.id === id ? { ...item, ...patch } : item)
+        );
+        return {
+          ...prev,
+          settings: {
+            ...prev.settings,
+            dashboardLayout: layout,
+          },
+        };
+      });
+    },
+    [commitData]
+  );
+
   const toggleDashboardItemVisibility = useCallback(
     (id: string) => {
       commitData((prev) => {
@@ -789,7 +843,13 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     commitData((prev) => {
       const customLayoutItems: DashboardLayoutItem[] = (
         prev.settings.customWidgets || []
-      ).map((w) => ({ id: w.id, kind: 'custom', visible: true }));
+      ).map((w) => ({
+        id: w.id,
+        kind: 'custom',
+        visible: true,
+        size: w.span === 'full' ? 'full' : 'medium',
+        height: 'standard',
+      }));
       return {
         ...prev,
         settings: {
@@ -913,6 +973,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     updateCustomWidget,
     removeCustomWidget,
     moveDashboardItem,
+    reorderDashboardItems,
+    updateDashboardItemLayout,
     toggleDashboardItemVisibility,
     resetDashboardLayout,
     timer,

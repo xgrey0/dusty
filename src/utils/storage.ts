@@ -3,7 +3,12 @@ import {
   ActivityType,
   BackupInspection,
   BackupPayload,
+  ChartDataPoint,
+  ChartDataSource,
+  ChartWidgetStyle,
   CustomDashboardWidget,
+  DashboardItemHeight,
+  DashboardItemSize,
   DashboardLayoutItem,
   Exam,
   FocusSession,
@@ -17,9 +22,10 @@ export const STORAGE_KEY = 'study_hq_exam_mode_v1';
 export const CURRENT_SCHEMA_VERSION = 1;
 
 export const DEFAULT_DASHBOARD_LAYOUT: DashboardLayoutItem[] = [
-  { id: 'hero_row', kind: 'builtin', visible: true },
-  { id: 'quick_actions', kind: 'builtin', visible: true },
-  { id: 'timeline', kind: 'builtin', visible: true },
+  { id: 'next_exam', kind: 'builtin', visible: true, size: 'wide', height: 'standard' },
+  { id: 'day_progress', kind: 'builtin', visible: true, size: 'small', height: 'standard' },
+  { id: 'quick_actions', kind: 'builtin', visible: true, size: 'full', height: 'standard' },
+  { id: 'timeline', kind: 'builtin', visible: true, size: 'full', height: 'standard' },
 ];
 
 export const DEFAULT_SETTINGS: UserSettings = {
@@ -159,11 +165,39 @@ function sanitizeCustomWidget(raw: unknown): CustomDashboardWidget | null {
   if (
     typeof r.id !== 'string' ||
     !r.id.trim() ||
-    (r.type !== 'photo' && r.type !== 'note' && r.type !== 'counter') ||
+    (r.type !== 'photo' && r.type !== 'note' && r.type !== 'counter' && r.type !== 'chart') ||
     typeof r.title !== 'string'
   ) {
     return null;
   }
+
+  const validChartStyles: ChartWidgetStyle[] = ['line', 'bar', 'pie'];
+  const validSources: ChartDataSource[] = [
+    'weekly_hours',
+    'subject_hours',
+    'activity_breakdown',
+    'completion_status',
+    'custom',
+  ];
+
+  const chartCustomData: ChartDataPoint[] | undefined = Array.isArray(r.chartCustomData)
+    ? r.chartCustomData
+        .map((pt): ChartDataPoint | null => {
+          if (!pt || typeof pt !== 'object') return null;
+          const p = pt as Record<string, unknown>;
+          if (typeof p.label !== 'string' || typeof p.value !== 'number' || !Number.isFinite(p.value)) {
+            return null;
+          }
+          return {
+            id: typeof p.id === 'string' && p.id.trim() ? p.id : generateId('pt'),
+            label: p.label.slice(0, 40),
+            value: Math.max(0, p.value),
+            color: typeof p.color === 'string' ? p.color : undefined,
+          };
+        })
+        .filter((pt): pt is ChartDataPoint => pt !== null)
+    : undefined;
+
   return {
     id: r.id,
     type: r.type,
@@ -176,6 +210,14 @@ function sanitizeCustomWidget(raw: unknown): CustomDashboardWidget | null {
     currentValue: typeof r.currentValue === 'number' && Number.isFinite(r.currentValue) ? r.currentValue : 0,
     targetValue: typeof r.targetValue === 'number' && Number.isFinite(r.targetValue) ? r.targetValue : 10,
     unitLabel: typeof r.unitLabel === 'string' ? r.unitLabel.slice(0, 32) : undefined,
+    chartStyle: validChartStyles.includes(r.chartStyle as ChartWidgetStyle)
+      ? (r.chartStyle as ChartWidgetStyle)
+      : 'bar',
+    chartDataSource: validSources.includes(r.chartDataSource as ChartDataSource)
+      ? (r.chartDataSource as ChartDataSource)
+      : 'weekly_hours',
+    chartCustomData,
+    chartUnit: typeof r.chartUnit === 'string' ? r.chartUnit.slice(0, 24) : undefined,
   };
 }
 
@@ -206,24 +248,80 @@ function sanitizeSettings(raw: unknown): UserSettings {
     ? r.customWidgets.map(sanitizeCustomWidget).filter((w): w is CustomDashboardWidget => w !== null)
     : [];
 
+  const validSizes: DashboardItemSize[] = ['small', 'medium', 'wide', 'full'];
+  const validHeights: DashboardItemHeight[] = ['compact', 'standard', 'tall'];
+
+  const getDefaultSizeForId = (id: string): DashboardItemSize => {
+    const def = DEFAULT_DASHBOARD_LAYOUT.find((d) => d.id === id);
+    if (def?.size) return def.size;
+    const cw = customWidgets.find((w) => w.id === id);
+    if (cw) return cw.span === 'full' ? 'full' : 'medium';
+    return 'medium';
+  };
+
   let dashboardLayout: DashboardLayoutItem[] = DEFAULT_DASHBOARD_LAYOUT.map((i) => ({ ...i }));
   if (Array.isArray(r.dashboardLayout)) {
-    const valid = r.dashboardLayout.filter(
-      (item): item is DashboardLayoutItem =>
-        Boolean(item) &&
-        typeof item === 'object' &&
-        typeof (item as DashboardLayoutItem).id === 'string' &&
-        ((item as DashboardLayoutItem).kind === 'builtin' ||
-          (item as DashboardLayoutItem).kind === 'custom') &&
-        typeof (item as DashboardLayoutItem).visible === 'boolean'
-    );
-    if (valid.length > 0) {
-      dashboardLayout = valid;
+    const expanded: DashboardLayoutItem[] = [];
+    for (const rawItem of r.dashboardLayout) {
+      if (!rawItem || typeof rawItem !== 'object') continue;
+      const item = rawItem as Record<string, unknown>;
+      if (typeof item.id !== 'string' || typeof item.visible !== 'boolean') continue;
+      if (item.kind !== 'builtin' && item.kind !== 'custom') continue;
+
+      if (item.id === 'hero_row') {
+        expanded.push(
+          { id: 'next_exam', kind: 'builtin', visible: item.visible, size: 'wide', height: 'standard' },
+          { id: 'day_progress', kind: 'builtin', visible: item.visible, size: 'small', height: 'standard' }
+        );
+        continue;
+      }
+
+      const size = validSizes.includes(item.size as DashboardItemSize)
+        ? (item.size as DashboardItemSize)
+        : getDefaultSizeForId(item.id);
+      const height = validHeights.includes(item.height as DashboardItemHeight)
+        ? (item.height as DashboardItemHeight)
+        : 'standard';
+
+      if (!expanded.some((e) => e.id === item.id)) {
+        expanded.push({
+          id: item.id,
+          kind: item.kind,
+          visible: item.visible,
+          size,
+          height,
+        });
+      }
+    }
+
+    if (expanded.length > 0) {
+      dashboardLayout = expanded;
       for (const def of DEFAULT_DASHBOARD_LAYOUT) {
         if (!dashboardLayout.some((d) => d.id === def.id)) {
           dashboardLayout.push({ ...def });
         }
       }
+      for (const cw of customWidgets) {
+        if (!dashboardLayout.some((d) => d.id === cw.id)) {
+          dashboardLayout.push({
+            id: cw.id,
+            kind: 'custom',
+            visible: true,
+            size: cw.span === 'full' ? 'full' : 'medium',
+            height: 'standard',
+          });
+        }
+      }
+    }
+  } else if (customWidgets.length > 0) {
+    for (const cw of customWidgets) {
+      dashboardLayout.push({
+        id: cw.id,
+        kind: 'custom',
+        visible: true,
+        size: cw.span === 'full' ? 'full' : 'medium',
+        height: 'standard',
+      });
     }
   }
 

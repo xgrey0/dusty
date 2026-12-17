@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, X } from 'lucide-react';
+import { AlertTriangle, Trash2, X } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
 import { ACTIVITY_META, ActivityType } from '../types/study';
 import {
@@ -20,6 +20,7 @@ export const ScheduleEditorModal: React.FC = () => {
     blockModal,
     closeBlockModal,
     saveBlock,
+    deleteBlock,
     data,
     selectedDate,
     requestConfirm,
@@ -465,20 +466,47 @@ export const ScheduleEditorModal: React.FC = () => {
             </div>
           )}
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-[rgba(254,215,184,0.16)] pt-4">
-            <button
-              type="button"
-              onClick={attemptClose}
-              className="rounded-lg border border-[rgba(254,215,184,0.28)] px-4 py-2 text-sm font-medium text-[#FDF5EE] hover:bg-[#2F0C0E]/60 transition-colors whitespace-nowrap"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="rounded-lg bg-[#FED7B8] px-4 py-2 text-sm font-semibold text-[#3A1214] hover:bg-[#E5B999] transition-colors whitespace-nowrap"
-            >
-              {blockModal.mode === 'edit' ? 'Save Changes' : 'Create Block'}
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[rgba(254,215,184,0.16)] pt-4">
+            <div>
+              {blockModal.mode === 'edit' && blockModal.block && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = blockModal.block!;
+                    requestConfirm({
+                      title: 'Delete schedule block?',
+                      message: `Remove "${target.title}" on ${target.date}? This cannot be undone.`,
+                      confirmLabel: 'Delete block',
+                      destructive: true,
+                      onConfirm: () => {
+                        deleteBlock(target.id);
+                        closeBlockModal();
+                      },
+                    });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#F29B9F]/40 bg-[#9B1B30]/40 px-3.5 py-2 text-sm font-medium text-[#FFD6DC] hover:bg-[#9B1B30] transition-colors whitespace-nowrap"
+                >
+                  <Trash2 className="h-4 w-4" />
+                  <span>Delete</span>
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={attemptClose}
+                className="rounded-lg border border-[rgba(254,215,184,0.28)] px-4 py-2 text-sm font-medium text-[#FDF5EE] hover:bg-[#2F0C0E]/60 transition-colors whitespace-nowrap"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="rounded-lg bg-[#FED7B8] px-4 py-2 text-sm font-semibold text-[#3A1214] hover:bg-[#E5B999] transition-colors whitespace-nowrap"
+              >
+                {blockModal.mode === 'edit' ? 'Save Changes' : 'Create Block'}
+              </button>
+            </div>
           </div>
         </form>
       </div>

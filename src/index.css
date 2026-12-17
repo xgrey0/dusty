@@ -51,27 +51,27 @@
 }
 
 .card-burgundy {
-  background-color: #59171b;
-  border: 1px solid rgba(254, 215, 184, 0.16);
-  box-shadow: 0 10px 26px -10px rgba(47, 12, 14, 0.32);
+  background: linear-gradient(160deg, #651A20 0%, #4E1317 100%);
+  border: 1px solid rgba(254, 215, 184, 0.24);
+  box-shadow: 0 12px 28px -10px rgba(47, 12, 14, 0.42);
   color: #fdf5ee;
 }
 
 .card-burgundy-hero {
-  background: linear-gradient(145deg, #59171b 0%, #3a1012 100%);
-  border: 1px solid rgba(254, 215, 184, 0.2);
-  box-shadow: 0 14px 32px -12px rgba(47, 12, 14, 0.42);
+  background: linear-gradient(145deg, #6E1C22 0%, #3E0F12 100%);
+  border: 1px solid rgba(254, 215, 184, 0.32);
+  box-shadow: 0 16px 34px -12px rgba(47, 12, 14, 0.5);
   color: #fdf5ee;
 }
 
 .surface-espresso {
-  background-color: #2f0c0e;
-  border: 1px solid rgba(254, 215, 184, 0.14);
+  background-color: #2b0a0c;
+  border: 1px solid rgba(254, 215, 184, 0.2);
   color: #fdf5ee;
 }
 
 .progress-sheen {
-  background: linear-gradient(90deg, #fed7b8 0%, #e5b999 100%);
+  background: linear-gradient(90deg, #fed7b8 0%, #f4b78a 100%);
 }
 
 /* Editorial Burgundy & Warm Cream scrollbars */

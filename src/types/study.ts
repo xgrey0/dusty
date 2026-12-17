@@ -44,9 +44,9 @@ export const ACTIVITY_META: Record<ActivityType, ActivityMeta> = {
     shortLabel: 'Study',
     isStudy: true,
     accentHex: '#FED7B8',
-    surfaceClass: 'bg-[#FED7B8]/16',
+    surfaceClass: 'bg-[#7A2D26]',
     textClass: 'text-[#FED7B8]',
-    borderClass: 'border-[#FED7B8]/40',
+    borderClass: 'border-[#FED7B8]/70',
     dotClass: 'bg-[#FED7B8]',
   },
   revision: {
@@ -54,88 +54,88 @@ export const ACTIVITY_META: Record<ActivityType, ActivityMeta> = {
     label: 'Revision',
     shortLabel: 'Revision',
     isStudy: true,
-    accentHex: '#E5B999',
-    surfaceClass: 'bg-[#E5B999]/15',
-    textClass: 'text-[#E5B999]',
-    borderClass: 'border-[#E5B999]/35',
-    dotClass: 'bg-[#E5B999]',
+    accentHex: '#FFB987',
+    surfaceClass: 'bg-[#8E4325]',
+    textClass: 'text-[#FFE0C7]',
+    borderClass: 'border-[#FFB987]/70',
+    dotClass: 'bg-[#FFB987]',
   },
   practice_exam: {
     type: 'practice_exam',
     label: 'Practice Exam',
     shortLabel: 'Practice',
     isStudy: true,
-    accentHex: '#D19A72',
-    surfaceClass: 'bg-[#D19A72]/18',
-    textClass: 'text-[#E6B896]',
-    borderClass: 'border-[#D19A72]/40',
-    dotClass: 'bg-[#D19A72]',
+    accentHex: '#FFD48A',
+    surfaceClass: 'bg-[#87531F]',
+    textClass: 'text-[#FFE2AD]',
+    borderClass: 'border-[#FFD48A]/70',
+    dotClass: 'bg-[#FFD48A]',
   },
   exam: {
     type: 'exam',
     label: 'Exam',
     shortLabel: 'Exam',
     isStudy: true,
-    accentHex: '#F29B9F',
-    surfaceClass: 'bg-[#E07A80]/20',
-    textClass: 'text-[#F7B2B6]',
-    borderClass: 'border-[#F29B9F]/45',
-    dotClass: 'bg-[#F29B9F]',
+    accentHex: '#FF94A4',
+    surfaceClass: 'bg-[#9B1B30]',
+    textClass: 'text-[#FFD6DC]',
+    borderClass: 'border-[#FF94A4]/80',
+    dotClass: 'bg-[#FF94A4]',
   },
   meal: {
     type: 'meal',
     label: 'Meal',
     shortLabel: 'Meal',
     isStudy: false,
-    accentHex: '#A7B89C',
-    surfaceClass: 'bg-[#A7B89C]/15',
-    textClass: 'text-[#C2D1B8]',
-    borderClass: 'border-[#A7B89C]/35',
-    dotClass: 'bg-[#A7B89C]',
+    accentHex: '#9ED19B',
+    surfaceClass: 'bg-[#35563B]',
+    textClass: 'text-[#D5ECCE]',
+    borderClass: 'border-[#9ED19B]/65',
+    dotClass: 'bg-[#9ED19B]',
   },
   break: {
     type: 'break',
     label: 'Break',
     shortLabel: 'Break',
     isStudy: false,
-    accentHex: '#C79B98',
-    surfaceClass: 'bg-[#9E6B68]/22',
-    textClass: 'text-[#DEC0BE]',
-    borderClass: 'border-[#9E6B68]/45',
-    dotClass: 'bg-[#C79B98]',
+    accentHex: '#E8B7CE',
+    surfaceClass: 'bg-[#63364C]',
+    textClass: 'text-[#F7D7E6]',
+    borderClass: 'border-[#E8B7CE]/65',
+    dotClass: 'bg-[#E8B7CE]',
   },
   sleep: {
     type: 'sleep',
     label: 'Sleep',
     shortLabel: 'Sleep',
     isStudy: false,
-    accentHex: '#B696A8',
-    surfaceClass: 'bg-[#B696A8]/18',
-    textClass: 'text-[#D6BCCB]',
-    borderClass: 'border-[#B696A8]/38',
-    dotClass: 'bg-[#B696A8]',
+    accentHex: '#C9B3EB',
+    surfaceClass: 'bg-[#3C2B54]',
+    textClass: 'text-[#E4D7FA]',
+    borderClass: 'border-[#C9B3EB]/65',
+    dotClass: 'bg-[#C9B3EB]',
   },
   personal: {
     type: 'personal',
     label: 'Personal',
     shortLabel: 'Personal',
     isStudy: false,
-    accentHex: '#D8C3B0',
-    surfaceClass: 'bg-[#D8C3B0]/14',
-    textClass: 'text-[#E5D4C5]',
-    borderClass: 'border-[#D8C3B0]/35',
-    dotClass: 'bg-[#D8C3B0]',
+    accentHex: '#E6C7B2',
+    surfaceClass: 'bg-[#5F4435]',
+    textClass: 'text-[#F7E5D8]',
+    borderClass: 'border-[#E6C7B2]/65',
+    dotClass: 'bg-[#E6C7B2]',
   },
   other: {
     type: 'other',
     label: 'Other',
     shortLabel: 'Other',
     isStudy: false,
-    accentHex: '#9E6B68',
-    surfaceClass: 'bg-[#9E6B68]/18',
-    textClass: 'text-[#D4B2AF]',
-    borderClass: 'border-[#9E6B68]/35',
-    dotClass: 'bg-[#9E6B68]',
+    accentHex: '#D1ADA7',
+    surfaceClass: 'bg-[#543734]',
+    textClass: 'text-[#EDD6D1]',
+    borderClass: 'border-[#D1ADA7]/65',
+    dotClass: 'bg-[#D1ADA7]',
   },
 };
 
@@ -197,9 +197,30 @@ export interface ActiveTimerState {
   completedFocusCount: number;
 }
 
-export type BuiltinDashboardSectionId = 'hero_row' | 'quick_actions' | 'timeline';
+export type BuiltinDashboardSectionId =
+  | 'next_exam'
+  | 'day_progress'
+  | 'quick_actions'
+  | 'timeline';
 
-export type CustomWidgetType = 'photo' | 'note' | 'counter';
+export type DashboardItemSize = 'small' | 'medium' | 'wide' | 'full';
+export type DashboardItemHeight = 'compact' | 'standard' | 'tall';
+
+export type CustomWidgetType = 'photo' | 'note' | 'counter' | 'chart';
+export type ChartWidgetStyle = 'line' | 'bar' | 'pie';
+export type ChartDataSource =
+  | 'weekly_hours'
+  | 'subject_hours'
+  | 'activity_breakdown'
+  | 'completion_status'
+  | 'custom';
+
+export interface ChartDataPoint {
+  id: string;
+  label: string;
+  value: number;
+  color?: string;
+}
 
 export interface CustomDashboardWidget {
   id: string;
@@ -213,12 +234,18 @@ export interface CustomDashboardWidget {
   currentValue?: number;
   targetValue?: number;
   unitLabel?: string;
+  chartStyle?: ChartWidgetStyle;
+  chartDataSource?: ChartDataSource;
+  chartCustomData?: ChartDataPoint[];
+  chartUnit?: string;
 }
 
 export interface DashboardLayoutItem {
   id: string;
   kind: 'builtin' | 'custom';
   visible: boolean;
+  size?: DashboardItemSize;
+  height?: DashboardItemHeight;
 }
 
 export interface UserSettings {
