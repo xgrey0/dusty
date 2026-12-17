@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #d8c3b0;
+  --bg-canvas-muted: #cbb29c;
+  --bg-sidebar: #2f0c0e;
+  --bg-burgundy: #59171b;
+  --bg-burgundy-deep: #3a1012;
+  --bg-espresso: #2f0c0e;
+  --bg-surface-hover: #691d22;
+  --border-warm: rgba(254, 215, 184, 0.16);
+  --border-warm-strong: rgba(254, 215, 184, 0.3);
+  --border-canvas: rgba(89, 23, 27, 0.2);
+  --text-parchment: #fdf5ee;
+  --text-parchment-muted: #e5cfc2;
+  --text-ink: #3a1214;
+  --text-ink-muted: #59171b;
+  --accent-peach: #fed7b8;
+  --accent-peach-sheen: #e5b999;
+  --accent-clay: #9e6b68;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-burgundy {
+  background-color: #59171b;
+  border: 1px solid rgba(254, 215, 184, 0.16);
+  box-shadow: 0 10px 26px -10px rgba(47, 12, 14, 0.32);
+  color: #fdf5ee;
+}
+
+.card-burgundy-hero {
+  background: linear-gradient(145deg, #59171b 0%, #3a1012 100%);
+  border: 1px solid rgba(254, 215, 184, 0.2);
+  box-shadow: 0 14px 32px -12px rgba(47, 12, 14, 0.42);
+  color: #fdf5ee;
+}
+
+.surface-espresso {
+  background-color: #2f0c0e;
+  border: 1px solid rgba(254, 215, 184, 0.14);
+  color: #fdf5ee;
+}
+
+.progress-sheen {
+  background: linear-gradient(90deg, #fed7b8 0%, #e5b999 100%);
+}
+
+/* Editorial Burgundy & Warm Cream scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #cbb29c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9e6b68;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #59171b;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #fed7b8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

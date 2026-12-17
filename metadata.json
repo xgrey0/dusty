@@ -1,0 +1,6 @@
+{
+  "name": "Study HQ — Exam Mode",
+  "description": "A local-first personal university study command center with schedule importing, weekly calendar, exam countdowns, focus timer, and backup tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
